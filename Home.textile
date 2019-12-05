@@ -79,7 +79,7 @@ cat /var/log/syslog | grep iwlwifi
 ...
 ...iwlwifi-stack-public:release/LinuxCore30:...
 ...
-!/home/vector/图片/errror1.png!
+
 
 2.HostAPd Installation
 sudo apt install libssl-dev libnl-3-dev libnl-genl-3-dev
@@ -119,8 +119,8 @@ sudo gedit /etc/default/hostapd
 
 sed -i 's/DAEMON_CONF=/DAEMON_CONF="\/etc\/hostapd\/hostapd.conf"\n# DAEMON_CONF=/' /etc/default/hostapd
 
-status: 0
-sudo /etc/network/interfaces
+
+sudo gedit /etc/network/interfaces
 
 auto lo
 iface lo inet loopback
@@ -133,11 +133,13 @@ iface wlp4s0 inet static
 通过
 ifconfig
 命令获得无线网卡的MAC ADDRESS
-sudo gedit /etc/hostapd/hostapd.conf
+cd /etc
+sudo mkdir hostapd
+sudo gedit hostapd/hostapd.conf
 
 interface=wlp4s0
 driver=nl80211
-bssid=<mac address>status: 0
+bssid=<mac address>
 ssid=RTT_TEST
 hw_mode=g
 channel=1
@@ -150,7 +152,7 @@ ftm_initiator=1
 
 Client side
 先不需要连接AP和客户端，创建测试文件
-通过status: 0
+通过
 ifconfig
 命令获得无线网卡的MAC ADDRESS
 sudo gedit ~/config_entry
@@ -158,9 +160,15 @@ sudo gedit ~/config_entry
 <mac_address> bw=20 cf=2462 retries=5 asap
 
 最后执行
-sudo iw wlp4s0 measurement ftm_request config_entry
+sudo iw wlp4s0 measurement ftm_request ~/config_entry
 如果获得如下结果
 Success to put for target 34:f6:4b:5e:69:1f.
 phy #0: FTM result! Status: 0 
 Target: 34:f6:4b:5e:69:1f, status: 0, rtt: -33429 psec, distance: -501 cm
 则代表成功，除了status: 0之外的其他形式都代表失败
+
+三.目前还存在的问题
+1.在第二部分第1部执行sudo make -j4命令后，会出现
+symbolmap: 00000001: invalid section
+的语句，但是整体正常执行，未找到解决方案
+2.
