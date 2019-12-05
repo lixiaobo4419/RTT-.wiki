@@ -1,6 +1,6 @@
 〇、可能用到的解决工具
-过程中可能用到的问题，
- “无法获得锁”的解决方法，
+过程中可能用到的问题：
+ “无法获得锁”的解决方法
 https://blog.csdn.net/DeMonliuhui/article/details/77488296
 git clone时出现“过早的文件结束符”问题解决方法
 https://blog.csdn.net/zhangzhijun0906/article/details/80850286
