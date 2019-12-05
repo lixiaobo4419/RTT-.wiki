@@ -30,7 +30,7 @@ https://github.com/HappyZ/iw_intel8260_localization/wiki/Enable-802.11mc-FTM-on-
 1.iwlwifi Installation
 Prepare
 cd /lib/firmware
-如下下载需要较长时间
+进行如下下载，需要较长时间
 sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware.git/tree/iwlwifi-8000C-31.ucode
 sudo apt install mokutil
 密码可设置为00000000
