@@ -1,6 +1,6 @@
 〇、可能用到的解决工具
 过程中可能用到的问题：
- “无法获得锁”的解决方法
+“无法获得锁”的解决方法
 https://blog.csdn.net/DeMonliuhui/article/details/77488296
 git clone时出现“过早的文件结束符”问题解决方法
 https://blog.csdn.net/zhangzhijun0906/article/details/80850286
@@ -67,7 +67,7 @@ sudo gedit net/wireless/nl80211.c
 同时将整个static int nl80211_start_ftm_responder函数移动到nl80211_start_ap上面
 之后，打开如下文件
 sudo gedit drivers/net/wireless/intel/iwlwifi/mvm/constants.h
-将#define IWL_MVM_TOF_IS_RESPONDER的值改为1
+将IWL_MVM_TOF_IS_RESPONDER的值改为1
 然后就可以make&install了
 sudo make -j4
 sudo make install
@@ -79,6 +79,7 @@ cat /var/log/syslog | grep iwlwifi
 ...
 ...iwlwifi-stack-public:release/LinuxCore30:...
 ...
+!/home/vector/图片/errror1.png!
 
 2.HostAPd Installation
 sudo apt install libssl-dev libnl-3-dev libnl-genl-3-dev
