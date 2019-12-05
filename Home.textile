@@ -1,3 +1,10 @@
+〇、可能用到的解决工具
+过程中可能用到的问题，
+ “无法获得锁”的解决方法，
+https://blog.csdn.net/DeMonliuhui/article/details/77488296
+git clone时出现“过早的文件结束符”问题解决方法
+https://blog.csdn.net/zhangzhijun0906/article/details/80850286
+
 一、降内核
 主要参考如下两个链接进行降内核版本的操作
 https://www.cnblogs.com/smartjourneys/p/9129886.html
@@ -23,7 +30,7 @@ sudo reboot
 name -r
 发现已经降至4.13
 
-二.刷写固件
+二、刷写固件
 参考如下链接教程进行刷写
 https://github.com/HappyZ/iw_intel8260_localization/wiki/Enable-802.11mc-FTM-on-Intel-8260
 
