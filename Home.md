@@ -18,3 +18,10 @@ sudo reboot
 查看内核版本
 name -r
 发现已经降至4.13
+
+二.刷写固件
+按照此链接教程进行刷写
+https://github.com/HappyZ/iw_intel8260_localization/wiki/Enable-802.11mc-FTM-on-Intel-8260
+1.iwlwifi Installation
+cd /lib/firmware
+sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware.git/tree/iwlwifi-8000C-31.ucode
