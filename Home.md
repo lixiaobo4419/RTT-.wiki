@@ -1,4 +1,3 @@
-Welcome to the RTT- wiki!
 一、降内核
 安装好Ubuntu后，下载4.13内核文件
 sudo apt-get install linux-headers-4.13.0-45-generic linux-image-4.13.0-45-generic linux-image-extra-4.13.0-45-generic
