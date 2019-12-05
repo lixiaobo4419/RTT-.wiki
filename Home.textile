@@ -35,7 +35,7 @@ sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware
 sudo apt install mokutil
 密码可设置为00000000
 sudo mokutil --disable-validation
-查看文件夹目录，删除iwlwifi-8000C-*.ucode，其中*>31
+查看文件夹目录，删除iwlwifi-8000C-x.ucode，其中x>31
 
 Install
 git clone https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git -b release/LinuxCore30
