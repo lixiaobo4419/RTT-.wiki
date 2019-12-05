@@ -61,3 +61,11 @@ sudo gedit drivers/net/wireless/intel/iwlwifi/mvm/constants.h
 然后就可以make&install了
 make -j4
 sudo make install
+如果有错误显示fopen:No such file or directory: bss_file.c:175和sign-file: certs/signing_key.pem: No such file or directory，应该没啥问题。之后reboot
+sudo reboot
+
+cat /var/log/syslog | grep iwlwifi
+会显示如下内容
+...
+...iwlwifi-stack-public:release/LinuxCore30:...
+...
