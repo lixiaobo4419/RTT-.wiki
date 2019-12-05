@@ -167,7 +167,7 @@ phy #0: FTM result! Status: 0
 Target: 34:f6:4b:5e:69:1f, status: 0, rtt: -33429 psec, distance: -501 cm
 则代表成功，除了status: 0之外的其他形式都代表失败
 
-三.目前还存在的问题
+三、目前还存在的问题
 1.在第二部分第1部执行sudo make -j4命令后，会出现
 symbolmap: 00000001: invalid section
 的语句，但是整体正常执行，未找到解决方案
