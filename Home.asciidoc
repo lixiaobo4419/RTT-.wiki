@@ -60,4 +60,4 @@ sudo gedit drivers/net/wireless/intel/iwlwifi/mvm/constants.h
 将#define IWL_MVM_TOF_IS_RESPONDER的值改为1
 然后就可以make&install了
 make -j4
-_sudo make install_
+sudo make install
