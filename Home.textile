@@ -38,7 +38,10 @@ sudo mokutil --disable-validation
 查看文件夹目录，删除iwlwifi-8000C-x.ucode，其中x>31
 
 Install
-git clone https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git -b release/LinuxCore30
+安装git
+sudo apt install git
+安装iwlwifi
+sudo git clone https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git -b release/LinuxCore30
 cd backport-iwlwifi
 make defconfig-iwlwifi-public
 sed -i 's/CPTCFG_IWLMVM_VENDOR_CMDS=y/# CPTCFG_IWLMVM_VENDOR_CMDS is not set/' .config
@@ -69,3 +72,5 @@ cat /var/log/syslog | grep iwlwifi
 ...
 ...iwlwifi-stack-public:release/LinuxCore30:...
 ...
+
+2.HostAPd Installation
