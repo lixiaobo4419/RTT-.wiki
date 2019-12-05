@@ -171,4 +171,7 @@ Target: 34:f6:4b:5e:69:1f, status: 0, rtt: -33429 psec, distance: -501 cm
 1.在第二部分第1部执行sudo make -j4命令后，会出现
 symbolmap: 00000001: invalid section
 的语句，但是整体正常执行，未找到解决方案
-2.
+2.继续执行sudo make install命令后，会出现
+SSL error:02001002:system library:fopen:No such file or directory: bss_file.c:175
+的语句，不过据教程提示没有啥问题
+3.
