@@ -14,3 +14,6 @@ GRUB_DEFAULT="gnulinux-advanced-xxxx>gnulinux-4.13.0-45-generic-advanced-xxxx"
 sudo update-grub
 更新完成后重启系统
 sudo reboot
+由于未知的原因，reboot之后需要断电重新给电，之后亦是如此
+
+
