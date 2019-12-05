@@ -1,4 +1,8 @@
 一、降内核
+主要参考如下两个链接进行降内核版本的操作
+https://www.cnblogs.com/smartjourneys/p/9129886.html
+https://blog.csdn.net/andyL_05/article/details/89877063
+
 安装好Ubuntu后，下载4.13内核文件
 sudo apt-get install linux-headers-4.13.0-45-generic linux-image-4.13.0-45-generic linux-image-extra-4.13.0-45-generic
 命令行输入
@@ -20,8 +24,11 @@ name -r
 发现已经降至4.13
 
 二.刷写固件
-按照此链接教程进行刷写
+参考如下链接教程进行刷写
 https://github.com/HappyZ/iw_intel8260_localization/wiki/Enable-802.11mc-FTM-on-Intel-8260
+
 1.iwlwifi Installation
 cd /lib/firmware
 sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware.git/tree/iwlwifi-8000C-31.ucode
+sudo apt install mokutil
+sudo mokutil --disable-validation
