@@ -14,6 +14,8 @@ GRUB_DEFAULT="gnulinux-advanced-xxxx>gnulinux-4.13.0-45-generic-advanced-xxxx"
 sudo update-grub
 更新完成后重启系统
 sudo reboot
-由于未知的原因，reboot之后需要断电重新给电，之后亦是如此
+由于未知的原因，reboot之后网卡不再工作，通过ifconfig命令可以查看到wlp4s0消失，需要断电重新给电，之后亦是如此
 
-
+查看内核版本
+name -r
+发现已经降至4.13
