@@ -184,5 +184,8 @@ Target: 38:de:ad:27:d0:e9, status: 4, rtt: 0 psec, distance: 0 cm
 出现了非status: 0的结果，，，
 
 相关网页
+2.
+https://askubuntu.com/questions/760610/wifi-driver-installation-fails-ssl-error02001002system-libraryfopenno-such
+3.
 https://askubuntu.com/questions/980687/iwlwifi-8000c-33-ucode-failed-and-iwlwifi-8000c-32-ucode-failed
 https://bugs.launchpad.net/ubuntu/+source/linux-firmware/+bug/1728651
