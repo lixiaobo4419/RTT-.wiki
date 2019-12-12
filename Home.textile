@@ -1,4 +1,4 @@
-h3〇、可能用到的解决工具
+〇、可能用到的解决工具
 过程中可能用到的问题：
 “无法获得锁”的解决方法
 https://blog.csdn.net/DeMonliuhui/article/details/77488296
@@ -24,7 +24,7 @@ https://blog.csdn.net/andyL_05/article/details/89877063
 @sudo update-grub@
 更新完成后重启系统
 @sudo reboot@
-由于未知的原因，reboot之后网卡不再工作，通过ifconfig命令可以查看到wlp4s0消失，需要断电重新给电，之后亦是如此
+由于未知的原因，reboot之后网卡不再工作，To display a heading in Textile, prefix your line of text with hn., where n equals the heading size you want (1 is largest, 6 is smallest).通过ifconfig命令可以查看到wlp4s0消失，需要断电重新给电，之后亦是如此
 
 查看内核版本
 @name -r@
@@ -55,15 +55,16 @@ Install
 在make之前，需要修改一些代码,打开如下文件
 @sudo gedit net/wireless/nl80211.c@
 定位函数nl80211_start_ap，将其最后几行修改为
-@static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)@
-@{@
-@...@
- 	@kfree(params.acl);@
+bc
+static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)@
+{
+...
+ 	kfree(params.acl);
 
-@+	nl80211_start_ftm_responder(skb, info);@
-@+@
- 	@return err;@
-@}@
++	nl80211_start_ftm_responder(skb, info);
++
+ 	return err;
+}
 同时将整个static int nl80211_start_ftm_responder函数移动到nl80211_start_ap上面
 之后，打开如下文件
 @sudo gedit drivers/net/wireless/intel/iwlwifi/mvm/constants.h@
