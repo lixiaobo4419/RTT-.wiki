@@ -11,9 +11,9 @@ https://www.cnblogs.com/smartjourneys/p/9129886.html
 https://blog.csdn.net/andyL_05/article/details/89877063
 
 安装好Ubuntu后，下载4.13内核文件
-sudo apt-get install linux-headers-4.13.0-45-generic linux-image-4.13.0-45-generic linux-image-extra-4.13.0-45-generic
+@sudo apt-get install linux-headers-4.13.0-45-generic linux-image-4.13.0-45-generic linux-image-extra-4.13.0-45-generic@
 命令行输入
-grep menuentry /boot/grub/grub.cfg
+@grep menuentry /boot/grub/grub.cfg@
 查看可用的内核信息
 修改Grub引导
 sudo gedit /etc/default/grub
