@@ -56,14 +56,14 @@ Install
 @sudo gedit net/wireless/nl80211.c@
 定位函数nl80211_start_ap，将其最后几行修改为
 @static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)@
-@ {@
+@{@
 @...@
-@ 	kfree(params.acl);@
+ 	@kfree(params.acl);@
 @@
 @+	nl80211_start_ftm_responder(skb, info);@
 @+@
-@ 	return err;@
-@ }@
+ 	@return err;@
+@}@
 同时将整个static int nl80211_start_ftm_responder函数移动到nl80211_start_ap上面
 之后，打开如下文件
 @sudo gedit drivers/net/wireless/intel/iwlwifi/mvm/constants.h@
