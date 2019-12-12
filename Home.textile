@@ -16,18 +16,18 @@ https://blog.csdn.net/andyL_05/article/details/89877063
 @grep menuentry /boot/grub/grub.cfg@
 查看可用的内核信息
 修改Grub引导
-sudo gedit /etc/default/grub
+@sudo gedit /etc/default/grub@
 修改GRUB_DEFAULT=0为
-GRUB_DEFAULT="gnulinux-advanced-xxxx>gnulinux-4.13.0-45-generic-advanced-xxxx"
+@GRUB_DEFAULT="gnulinux-advanced-xxxx>gnulinux-4.13.0-45-generic-advanced-xxxx"@
 其中xxxx为4.13的内核信息
 保存退出，更新Grub引导
-sudo update-grub
+@sudo update-grub@
 更新完成后重启系统
-sudo reboot
+@sudo reboot@
 由于未知的原因，reboot之后网卡不再工作，通过ifconfig命令可以查看到wlp4s0消失，需要断电重新给电，之后亦是如此
 
 查看内核版本
-name -r
+@name -r@
 发现已经降至4.13
 
 二、刷写固件
@@ -41,7 +41,7 @@ cd /lib/firmware
 sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware.git/tree/iwlwifi-8000C-31.ucode
 sudo apt install mokutil
 密码可设置为00000000
-sudo mokutil --disable-validation
+@sudo mokutil --disable-validation@
 查看文件夹目录，删除iwlwifi-8000C-x.ucode，其中x>31
 
 Install
