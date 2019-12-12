@@ -55,7 +55,7 @@ Install
 在make之前，需要修改一些代码,打开如下文件
 @sudo gedit net/wireless/nl80211.c@
 定位函数nl80211_start_ap，将其最后几行修改为
-@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
+@static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
  {
 ...
  	kfree(params.acl);
@@ -63,7 +63,7 @@ Install
 +	nl80211_start_ftm_responder(skb, info);
 +
  	return err;
- }@
+}@
 同时将整个static int nl80211_start_ftm_responder函数移动到nl80211_start_ap上面
 之后，打开如下文件
 @sudo gedit drivers/net/wireless/intel/iwlwifi/mvm/constants.h@
@@ -137,18 +137,18 @@ iface wlp4s0 inet static
 @sudo mkdir hostapd@
 @sudo gedit hostapd/hostapd.conf@
 
-@interface=wlp4s0
-driver=nl80211
-bssid=<mac address>
-ssid=RTT_TEST
-hw_mode=g
-channel=1
-wmm_enabled=1
-wme_enabled=1
-ctrl_interface=/var/run/hostapd
-ctrl_interface_group=0
-ftm_responder=1
-ftm_initiator=1@
+@interface=wlp4s0@
+@driver=nl80211@
+@bssid=<mac address>@
+@ssid=RTT_TEST@
+@hw_mode=g@
+@channel=1@
+@wmm_enabled=1@
+@wme_enabled=1@
+@ctrl_interface=/var/run/hostapd@
+@ctrl_interface_group=0@
+@ftm_responder=1@
+@ftm_initiator=1@
 
 Client side
 先不需要连接AP和客户端，创建测试文件
@@ -162,26 +162,26 @@ Client side
 最后执行
 @sudo iw wlp4s0 measurement ftm_request ~/config_entry@
 如果获得如下结果
-@Success to put for target 34:f6:4b:5e:69:1f.
-phy #0: FTM result! Status: 0 
-Target: 34:f6:4b:5e:69:1f, status: 0, rtt: -33429 psec, distance: -501 cm@
-则代表成功，除了@status: 0@之外的其他形式都代表失败
+@Success to put for target 34:f6:4b:5e:69:1f.@
+@phy #0: FTM result! Status: 0 @
+@Target: 34:f6:4b:5e:69:1f, status: 0, rtt: -33429 psec, distance: -501 cm@
+则代表成功，除了 @status: 0@ 之外的其他形式都代表失败
 
 三、目前还存在的问题
-1.在第二部分第1部执行@sudo make -j4@命令后，会出现
+1.在第二部分第1部执行 @sudo make -j4@命令后，会出现
 @symbolmap: 00000001: invalid section@
 的语句，但是整体正常执行，未找到解决方案
 
-2.继续执行@sudo make install@命令后，会出现
+2.继续执行 @sudo make install@命令后，会出现
 @SSL error:02001002:system library:fopen:No such file or directory: bss_file.c:175@
 的语句，不过据教程提示没有啥问题
 
-3.reboot，之后执行@cat /var/log/syslog | grep iwlwifi@会出现
+3.reboot，之后执行 @cat /var/log/syslog | grep iwlwifi@会出现
 @Direct firmware load for iwlwifi-8000C-33.ucode failed with error -2@
 
 4.最终结果
 @Target: 38:de:ad:27:d0:e9, status: 4, rtt: 0 psec, distance: 0 cm@
-出现了非@status: 0@的结果，，，
+出现了非 @status: 0@的结果，，，
 
 相关网页
 2.
