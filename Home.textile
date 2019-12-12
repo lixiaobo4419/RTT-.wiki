@@ -36,26 +36,26 @@ https://github.com/HappyZ/iw_intel8260_localization/wiki/Enable-802.11mc-FTM-on-
 
 1.iwlwifi Installation
 Prepare
-cd /lib/firmware
+@cd /lib/firmware@
 进行如下下载，需要较长时间
-sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware.git/tree/iwlwifi-8000C-31.ucode
-sudo apt install mokutil
+@sudo wget https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware.git/tree/iwlwifi-8000C-31.ucode@
+@sudo apt install mokutil@
 密码可设置为00000000
 @sudo mokutil --disable-validation@
 查看文件夹目录，删除iwlwifi-8000C-x.ucode，其中x>31
 
 Install
 安装git
-sudo apt install git
+@sudo apt install git@
 安装iwlwifi
-sudo git clone https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git -b release/LinuxCore30
-cd backport-iwlwifi
-sudo make defconfig-iwlwifi-public
-sudo sed -i 's/CPTCFG_IWLMVM_VENDOR_CMDS=y/# CPTCFG_IWLMVM_VENDOR_CMDS is not set/' .config
+@sudo git clone https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git -b release/LinuxCore30@
+@cd backport-iwlwifi@
+@sudo make defconfig-iwlwifi-public@
+@sudo sed -i 's/CPTCFG_IWLMVM_VENDOR_CMDS=y/# CPTCFG_IWLMVM_VENDOR_CMDS is not set/' .config@
 在make之前，需要修改一些代码,打开如下文件
-sudo gedit net/wireless/nl80211.c
+@sudo gedit net/wireless/nl80211.c@
 定位函数nl80211_start_ap，将其最后几行修改为
- static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
+@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
  {
 ...
  	kfree(params.acl);
@@ -63,81 +63,81 @@ sudo gedit net/wireless/nl80211.c
 +	nl80211_start_ftm_responder(skb, info);
 +
  	return err;
- }
+ }@
 同时将整个static int nl80211_start_ftm_responder函数移动到nl80211_start_ap上面
 之后，打开如下文件
-sudo gedit drivers/net/wireless/intel/iwlwifi/mvm/constants.h
+@sudo gedit drivers/net/wireless/intel/iwlwifi/mvm/constants.h@
 将IWL_MVM_TOF_IS_RESPONDER的值改为1
 然后就可以make&install了
-sudo make -j4
-sudo make install
-如果有错误显示fopen:No such file or directory: bss_file.c:175和sign-file: certs/signing_key.pem: No such file or directory，应该没啥问题。之后reboot
-sudo reboot
+@sudo make -j4@
+@sudo make install@
+如果有错误显示@fopen:No such file or directory: bss_file.c:175和sign-file: certs/signing_key.pem: No such file or directory@，应该没啥问题。之后reboot
+@sudo reboot@
 
-cat /var/log/syslog | grep iwlwifi
+@cat /var/log/syslog | grep iwlwifi@
 会显示如下内容
-...
+@...
 ...iwlwifi-stack-public:release/LinuxCore30:...
-...
+...@
 
 
 2.HostAPd Installation
-sudo apt install libssl-dev libnl-3-dev libnl-genl-3-dev
-wget https://w1.fi/releases/hostapd-2.6.tar.gz
-tar xzf hostapd-2.6.tar.gz
-cd hostapd-2.6/hostapd/
-cp defconfig .config
-sed -i 's/#CONFIG_LIBNL32=y/CONFIG_LIBNL32=y/' .config
-sudo make
-sudo make install
+@sudo apt install libssl-dev libnl-3-dev libnl-genl-3-dev@
+@wget https://w1.fi/releases/hostapd-2.6.tar.gz@
+@tar xzf hostapd-2.6.tar.gz@
+@cd hostapd-2.6/hostapd/@
+@cp defconfig .config@
+@sed -i 's/#CONFIG_LIBNL32=y/CONFIG_LIBNL32=y/' .config@
+@sudo make@
+@sudo make install@
 
 3.iw Re-Compilation
-sudo apt install libnl-3-dev libnl-genl-3-dev
-git clone https://github.com/HappyZ/iw_intel8260_localization.git -b master
-cd iw_intel8260_localization
-sudo make
-sudo make install
+@sudo apt install libnl-3-dev libnl-genl-3-dev@
+@git clone https://github.com/HappyZ/iw_intel8260_localization.git -b master@
+@cd iw_intel8260_localization@
+@sudo make@
+@sudo make install@
 安装完成之后，通过命令
-iw --help | grep FTM
-得到Send an FTM request...，代表安装成功
+@iw --help | grep FTM@
+得到@Send an FTM request...@，代表安装成功
 
 4.Get Result!
 AP side
 编辑文件
-sudo gedit /etc/init.d/hostapd
+@sudo gedit /etc/init.d/hostapd@
 
-sed -i 's/DAEMON_SBIN=/DAEMON_SBIN="\/usr\/local\/bin\/hostapd"\n# DAEMON_SBIN=/' /etc/init.d/hostapd
-sed -i 's/DAEMON_CONF=/DAEMON_CONF="\/etc\/hostapd\/hostapd.conf"\n# DAEMON_CONF=/' /etc/init.d/hostapd
-
-
-sudo gedit /etc/network/if-pre-up.d/hostapd
-
-sed -i 's/HOSTAPD_BIN=/HOSTAPD_BIN="\/usr\/local\/bin\/hostapd"\n# HOSTAPD_BIN=/' /etc/network/if-pre-up.d/hostapd
+@sed -i 's/DAEMON_SBIN=/DAEMON_SBIN="\/usr\/local\/bin\/hostapd"\n# DAEMON_SBIN=/' /etc/init.d/hostapd@
+@sed -i 's/DAEMON_CONF=/DAEMON_CONF="\/etc\/hostapd\/hostapd.conf"\n# DAEMON_CONF=/' /etc/init.d/hostapd@
 
 
-sudo gedit /etc/default/hostapd
+@sudo gedit /etc/network/if-pre-up.d/hostapd@
 
-sed -i 's/DAEMON_CONF=/DAEMON_CONF="\/etc\/hostapd\/hostapd.conf"\n# DAEMON_CONF=/' /etc/default/hostapd
+@sed -i 's/HOSTAPD_BIN=/HOSTAPD_BIN="\/usr\/local\/bin\/hostapd"\n# HOSTAPD_BIN=/' /etc/network/if-pre-up.d/hostapd@
 
 
-sudo gedit /etc/network/interfaces
+@sudo gedit /etc/default/hostapd@
 
-auto lo
+@sed -i 's/DAEMON_CONF=/DAEMON_CONF="\/etc\/hostapd\/hostapd.conf"\n# DAEMON_CONF=/' /etc/default/hostapd@
+
+
+@sudo gedit /etc/network/interfaces@
+
+@auto lo
 iface lo inet loopback
 auto wlp4s0
 iface wlp4s0 inet static
   /usr/local/bin/hostapd /etc/hostapd/hostapd.conf
   address 192.168.1.1
-  netmask 255.255.255.0
+  netmask 255.255.255.0@
 
 通过
-ifconfig
+@ifconfig@
 命令获得无线网卡的MAC ADDRESS
-cd /etc
-sudo mkdir hostapd
-sudo gedit hostapd/hostapd.conf
+@cd /etc@
+@sudo mkdir hostapd@
+@sudo gedit hostapd/hostapd.conf@
 
-interface=wlp4s0
+@interface=wlp4s0
 driver=nl80211
 bssid=<mac address>
 ssid=RTT_TEST
@@ -148,40 +148,40 @@ wme_enabled=1
 ctrl_interface=/var/run/hostapd
 ctrl_interface_group=0
 ftm_responder=1
-ftm_initiator=1
+ftm_initiator=1@
 
 Client side
 先不需要连接AP和客户端，创建测试文件
 通过
-ifconfig
+@ifconfig@
 命令获得无线网卡的MAC ADDRESS
-sudo gedit ~/config_entry
+@sudo gedit ~/config_entry@
 填写如下内容
-<mac_address> bw=20 cf=2462 retries=5 asap
+@<mac_address> bw=20 cf=2462 retries=5 asap@
 
 最后执行
-sudo iw wlp4s0 measurement ftm_request ~/config_entry
+@sudo iw wlp4s0 measurement ftm_request ~/config_entry@
 如果获得如下结果
-Success to put for target 34:f6:4b:5e:69:1f.
+@Success to put for target 34:f6:4b:5e:69:1f.
 phy #0: FTM result! Status: 0 
-Target: 34:f6:4b:5e:69:1f, status: 0, rtt: -33429 psec, distance: -501 cm
-则代表成功，除了status: 0之外的其他形式都代表失败
+Target: 34:f6:4b:5e:69:1f, status: 0, rtt: -33429 psec, distance: -501 cm@
+则代表成功，除了@status: 0@之外的其他形式都代表失败
 
 三、目前还存在的问题
-1.在第二部分第1部执行sudo make -j4命令后，会出现
-symbolmap: 00000001: invalid section
+1.在第二部分第1部执行@sudo make -j4@命令后，会出现
+@symbolmap: 00000001: invalid section@
 的语句，但是整体正常执行，未找到解决方案
 
-2.继续执行sudo make install命令后，会出现
-SSL error:02001002:system library:fopen:No such file or directory: bss_file.c:175
+2.继续执行@sudo make install@命令后，会出现
+@SSL error:02001002:system library:fopen:No such file or directory: bss_file.c:175@
 的语句，不过据教程提示没有啥问题
 
-3.reboot，之后执行cat /var/log/syslog | grep iwlwifi会出现
-Direct firmware load for iwlwifi-8000C-33.ucode failed with error -2
+3.reboot，之后执行@cat /var/log/syslog | grep iwlwifi@会出现
+@Direct firmware load for iwlwifi-8000C-33.ucode failed with error -2@
 
 4.最终结果
-Target: 38:de:ad:27:d0:e9, status: 4, rtt: 0 psec, distance: 0 cm
-出现了非status: 0的结果，，，
+@Target: 38:de:ad:27:d0:e9, status: 4, rtt: 0 psec, distance: 0 cm@
+出现了非@status: 0@的结果，，，
 
 相关网页
 2.
