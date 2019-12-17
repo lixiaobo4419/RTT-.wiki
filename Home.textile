@@ -178,6 +178,8 @@ Client side
 
 3.reboot，之后执行 @cat /var/log/syslog | grep iwlwifi@会出现
 @Direct firmware load for iwlwifi-8000C-33.ucode failed with error -2@
+同时也能返回教程所提到的输出语句
+@iwlwifi-stack-public:release/LinuxCore30@
 
 4.最终结果
 @Target: 38:de:ad:27:d0:e9, status: 4, rtt: 0 psec, distance: 0 cm@
