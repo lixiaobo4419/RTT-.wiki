@@ -170,7 +170,7 @@ Client side
 三、目前还存在的问题
 1.在第二部分第1部执行 @sudo make -j4@命令后，会出现
 @symbolmap: 00000001: invalid section@
-的语句，但是整体正常执行，未找到解决方案
+的语句，但是整体正常执行，未找到解决方案，目前看来不是错误
 
 2.继续执行 @sudo make install@命令后，会出现
 @SSL error:02001002:system library:fopen:No such file or directory: bss_file.c:175@
