@@ -191,3 +191,6 @@ https://askubuntu.com/questions/760610/wifi-driver-installation-fails-ssl-error0
 3.
 https://askubuntu.com/questions/980687/iwlwifi-8000c-33-ucode-failed-and-iwlwifi-8000c-32-ucode-failed
 https://bugs.launchpad.net/ubuntu/+source/linux-firmware/+bug/1728651
+安装Ubuntu
+https://blog.csdn.net/qq_36661831/article/details/79724930
+https://jingyan.baidu.com/article/4d58d5411380dd9dd5e9c07e.html
