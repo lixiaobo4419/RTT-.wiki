@@ -99,7 +99,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)@
 @sudo make install@
 安装完成之后，通过命令
 @iw --help | grep FTM@
-得到@Send an FTM request...@，代表安装成功
+得到 @Send an FTM request...@，代表安装成功
 
 4.Get Result!
 AP side
