@@ -123,12 +123,12 @@ AP side
 @sudo gedit /etc/network/interfaces@
 
 @auto lo@
-@iface lo inet loopback
-auto wlp4s0
-iface wlp4s0 inet static
-  /usr/local/bin/hostapd /etc/hostapd/hostapd.conf
-  address 192.168.1.1
-  netmask 255.255.255.0@
+@iface lo inet loopback@
+@auto wlp4s0@
+@iface wlp4s0 inet static@
+  @/usr/local/bin/hostapd /etc/hostapd/hostapd.conf@
+  @address 192.168.1.1@
+  @netmask 255.255.255.0@
 
 通过
 @ifconfig@
