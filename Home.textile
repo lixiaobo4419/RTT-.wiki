@@ -71,7 +71,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)@
 然后就可以make&install了
 @sudo make -j4@
 @sudo make install@
-如果有错误显示@fopen:No such file or directory: bss_file.c:175和sign-file: certs/signing_key.pem: No such file or directory@，应该没啥问题。之后reboot
+如果有错误显示 @fopen:No such file or directory: bss_file.c:175和sign-file: certs/signing_key.pem: No such file or directory@，应该没啥问题。之后reboot
 @sudo reboot@
 
 @cat /var/log/syslog | grep iwlwifi@
