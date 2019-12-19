@@ -85,7 +85,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)@
 
 2.HostAPd Installation
 @sudo apt install libssl-dev libnl-3-dev libnl-genl-3-dev@
-@wget https://w1.fi/releases/hostapd-2.6.tar.gz@
+@sudo wget https://w1.fi/releases/hostapd-2.6.tar.gz@
 @tar xzf hostapd-2.6.tar.gz@
 @cd hostapd-2.6/hostapd/@
 @cp defconfig .config@
