@@ -48,7 +48,7 @@ Prepare
 
 Install
 安装git
-@sudo apt install git@
+@sudo apt install git -y@
 安装iwlwifi
 @sudo git clone https://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/backport-iwlwifi.git -b release/LinuxCore30@
 @cd backport-iwlwifi@
