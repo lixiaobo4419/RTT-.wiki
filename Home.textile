@@ -197,3 +197,5 @@ https://bugs.launchpad.net/ubuntu/+source/linux-firmware/+bug/1728651
 安装Ubuntu
 https://blog.csdn.net/qq_36661831/article/details/79724930
 https://jingyan.baidu.com/article/4d58d5411380dd9dd5e9c07e.html
+
+12.19记录，4.13内核，删除大于31的固件，make的时候依然有invalid section，但是这次在第一节安装完成iwlwifi后没有error！这几次遇到一些奇怪的问题，按方向键↑不能返回刚才的命令，会返回很久之前的命令。
