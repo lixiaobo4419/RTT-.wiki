@@ -206,3 +206,5 @@ https://blog.csdn.net/xuq09/article/details/81016548
 最后几行，建立网桥（不过好像没啥用，猜测其实开机之后等待一会直接执行hostapd可执行文件就可以了）
 sudo ./hostapd /etc/hostapd/hostapd.conf
 硬件地址 38:de:ad:27:d0:e9
+设置开机自启动项
+http://www.linuxdiyf.com/linux/26896.html
