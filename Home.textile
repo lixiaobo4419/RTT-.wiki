@@ -135,9 +135,8 @@ AP side
 通过
 @ifconfig@
 命令获得无线网卡的MAC ADDRESS
-@cd /etc@
-@sudo mkdir hostapd@
-@sudo gedit hostapd/hostapd.conf@
+@cd ~@
+@sudo gedit hostapd.conf@
 
 @interface=wlp4s0@
 @driver=nl80211@
@@ -151,6 +150,23 @@ AP side
 @ctrl_interface_group=0@
 @ftm_responder=1@
 @ftm_initiator=1@
+
+执行下面指令，可以发射wifi信号
+@sudo /home/vector/hostapd-2.6/hostapd/hostapd /home/vector/hostapd.conf@
+
+成功之后需要把此条执行设置为开机自启动
+@cd /etc@
+@sudo gedit rc.local@
+在exit0前面加入执行指令
+@sudo /home/vector/hostapd-2.6/hostapd/hostapd /home/vector/hostapd.conf@
+保存退出
+给rc.local赋予权限
+@sudo chmod +x rc.local@
+再利用 @ll@查看rc.local的权限是否符合可执行
+重启即可！
+
+
+
 
 Client side
 先不需要连接AP和客户端，创建测试文件
