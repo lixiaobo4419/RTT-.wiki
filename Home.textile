@@ -6,6 +6,10 @@ git clone时出现“过早的文件结束符”问题解决方法
 https://blog.csdn.net/zhangzhijun0906/article/details/80850286
 “无法定位软件包 mokutil”的解决方法
 @sudo apt-get update@
+设置开机自启动项
+http://www.linuxdiyf.com/linux/26896.html
+执行hostapd
+https://blog.csdn.net/xuq09/article/details/81016548
 
 一、降内核
 主要参考如下两个链接进行降内核版本的操作
@@ -165,62 +169,3 @@ AP side
 再利用 @ll@查看rc.local的权限是否符合可执行
 重启即可！
 
-
-
-
-Client side
-先不需要连接AP和客户端，创建测试文件
-通过
-@ifconfig@
-命令获得无线网卡的MAC ADDRESS
-@sudo gedit ~/config_entry@
-填写如下内容
-@<mac_address> bw=20 cf=2462 retries=5 asap@
-
-最后执行
-@sudo iw wlp4s0 measurement ftm_request ~/config_entry@
-如果获得如下结果
-@Success to put for target 34:f6:4b:5e:69:1f@
-@phy #0: FTM result! Status: 0@
-@Target: 34:f6:4b:5e:69:1f, status: 0, rtt: -33429 psec, distance: -501 cm@
-则代表成功，除了 @status: 0@ 之外的其他形式都代表失败
-
-三、目前还存在的问题
-1.在第二部分第1部执行 @sudo make -j4@命令后，会出现
-@symbolmap: 00000001: invalid section@
-的语句，但是整体正常执行，未找到解决方案，目前看来不是错误
-当把内核降到4.10.0-28之后不再出现，但是其他的现象不变
-
-2.继续执行 @sudo make install@命令后，会出现
-@SSL error:02001002:system library:fopen:No such file or directory: bss_file.c:175@
-的语句，不过据教程提示没有啥问题
-
-3.reboot，之后执行 @cat /var/log/syslog | grep iwlwifi@会出现
-@Direct firmware load for iwlwifi-8000C-33.ucode failed with error -2@
-同时也能返回教程所提到的输出语句
-@iwlwifi-stack-public:release/LinuxCore30@
-
-4.最终结果
-@Target: 38:de:ad:27:d0:e9, status: 4, rtt: 0 psec, distance: 0 cm@
-出现了非 @status: 0@的结果，，，
-
-相关网页
-2.
-https://askubuntu.com/questions/760610/wifi-driver-installation-fails-ssl-error02001002system-libraryfopenno-such
-3.
-https://askubuntu.com/questions/980687/iwlwifi-8000c-33-ucode-failed-and-iwlwifi-8000c-32-ucode-failed
-https://bugs.launchpad.net/ubuntu/+source/linux-firmware/+bug/1728651
-安装Ubuntu
-https://blog.csdn.net/qq_36661831/article/details/79724930
-https://jingyan.baidu.com/article/4d58d5411380dd9dd5e9c07e.html
-
-12.19记录，4.10内核，删除大于31的固件，make的时候依然有invalid section，但是这次在第一节安装完成iwlwifi后没有error！这几次遇到一些奇怪的问题，按方向键↑不能返回刚才的命令，会返回很久之前的命令。
-
-12.26
-wifi发出来了，依照
-https://blog.csdn.net/xuq09/article/details/81016548
-最后几行，建立网桥（不过好像没啥用，猜测其实开机之后等待一会直接执行hostapd可执行文件就可以了）
-sudo ./hostapd /etc/hostapd/hostapd.conf
-硬件地址 38:de:ad:27:d0:e9
-设置开机自启动项
-http://www.linuxdiyf.com/linux/26896.html
